@@ -1,0 +1,109 @@
+<div class="container-fluid">
+  <div class="row">
+    <!-- Filters Sidebar -->
+    <aside class="col-md-3 col-lg-2 px-0">
+      <div class="filter-sidebar p-3">
+        <h5 class="fw-bold mb-3">Filters</h5>
+        <form>
+          <div class="mb-3">
+            <label class="form-label">Type</label>
+            <select class="form-select">
+              <option>All</option>
+              <option>Dog</option>
+              <option>Cat</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Breed</label>
+            <input type="text" class="form-control" placeholder="Enter breed">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Location</label>
+            <input type="text" class="form-control" placeholder="Enter location">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Age</label>
+            <select class="form-select">
+              <option>Any</option>
+              <option>Puppy/Kitten</option>
+              <option>Adult</option>
+              <option>Senior</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary w-100">Apply</button>
+        </form>
+      </div>
+    </aside>
+
+    <!-- Pets Grid -->
+    <main class="col-md-9 col-lg-10">
+      <div class="container py-4">
+        <h3 class="mb-4">All Pets</h3>
+        <div class="row g-4">
+          <% pets.forEach(function(pet){ %>
+            <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+              <div class="pet-card-modern h-100">
+
+                <!-- Status Ribbon -->
+                <span class="pet-status <%= pet.status === 'Available' ? 'bg-success' : 'bg-secondary' %>">
+                  <%= pet.status %>
+                </span>
+
+                <!-- Image -->
+                <div class="pet-img-wrapper">
+                  <img src="<%= pet.images && pet.images.length ? pet.images[0] : '/images/placeholder.png' %>"
+                    alt="<%= pet.name %>">
+                </div>
+
+                <!-- Content -->
+                <div class="pet-content d-flex flex-column">
+                  <h5 class="pet-name">
+                    <i class="bi bi-paw text-primary me-1"></i>
+                    <%= pet.name %>
+                  </h5>
+
+                  <p><i class="bi bi-gender-ambiguous me-1"></i>
+                    <%= pet.gender %> • <%= pet.age %>
+                  </p>
+                  <p><i class="bi bi-tags me-1"></i>
+                    <%= pet.type %> • <%= pet.breed %>
+                  </p>
+                  <p><i class="bi bi-geo-alt me-1"></i>
+                    <%= pet.location %>
+                  </p>
+
+                  <a href="/pets/<%= pet._id %>" class="btn btn-primary mt-auto w-100">View</a>
+                  <a href="/adopt/<%= pet._id %>" class="btn btn-success mt-2">Adopt</a>
+
+                </div>
+              </div>
+            </div>
+            <% }) %>
+        </div>
+
+
+        <!-- Pagination -->
+        <nav class="mt-4">
+          <ul class="pagination justify-content-center">
+            <li class="page-item <%= currentPage === 1 ? 'disabled' : '' %>">
+              <a class="page-link" href="/pets?page=<%= currentPage - 1 %>">Previous</a>
+            </li>
+
+            <% for(let i=1; i <=totalPages; i++){ %>
+              <li class="page-item <%= currentPage === i ? 'active' : '' %>">
+                <a class="page-link" href="/pets?page=<%= i %>">
+                  <%= i %>
+                </a>
+              </li>
+              <% } %>
+
+                <li class="page-item <%= currentPage === totalPages ? 'disabled' : '' %>">
+                  <a class="page-link" href="/pets?page=<%= currentPage + 1 %>">Next</a>
+                </li>
+          </ul>
+        </nav>
+      </div>
+    </main>
+  </div>
+</div>

@@ -1,0 +1,36 @@
+
+
+<div class="container mt-5">
+  <h2>Adopt <%= pet.name %></h2>
+
+  <form action="/adopt/<%= pet._id %>" method="POST">
+    <div class="mb-3">
+      <label>Your Name</label>
+      <input type="text" name="name" class="form-control" required>
+    </div>
+
+    <div class="mb-3">
+      <label>Email</label>
+      <input type="email" name="email" class="form-control" required>
+    </div>
+
+    <div class="mb-3">
+      <label>Phone</label>
+      <input type="text" name="phone" class="form-control" required>
+    </div>
+
+    <div class="mb-3">
+      <label>Address</label>
+      <textarea name="address" class="form-control" required></textarea>
+    </div>
+
+    <div class="mb-3">
+      <label>Reason for Adoption</label>
+      <textarea name="reason" class="form-control" required></textarea>
+    </div>
+
+    <button type="submit" class="btn btn-success">Submit</button>
+  </form>
+</div>
+
+

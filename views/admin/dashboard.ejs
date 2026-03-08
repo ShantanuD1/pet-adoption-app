@@ -1,0 +1,146 @@
+<div class="container py-4">
+  <!-- Admin Dashboard Header -->
+  <div class="admin-dashboard d-flex justify-content-between align-items-center mb-4">
+    <h3 class="fw-bold">Admin Dashboard</h3>
+    <div class="admin-dashboard-header d-flex gap-2">
+      <a href="/admin/add" class="btn btn-primary">
+        <i class="bi bi-plus-circle me-1"></i> Add New Pet
+      </a>
+      <a href="/admin/export/pets" class="btn btn-outline-success">
+        <i class="bi bi-download me-1"></i> Export CSV
+      </a>
+      <a href="/admin/applications" class="btn btn-outline-secondary">
+        <i class="bi bi-people me-1"></i> Applications
+      </a>
+    </div>
+  </div>
+
+  <!-- Quick Stats -->
+  <div class="row g-4 mb-5 quick-stats justify-content-center">
+    <div class="col-12 col-sm-6 col-md-4">
+      <div class="card text-center shadow-sm h-100">
+        <div class="card-body">
+          <h5 class="card-title">Total Pets</h5>
+          <p class="display-6 fw-bold text-primary">
+            <%= stats.total %>
+          </p>
+        </div>
+      </div>
+    </div>
+    <div class="col-12 col-sm-6 col-md-4">
+      <div class="card text-center shadow-sm h-100">
+        <div class="card-body">
+          <h5 class="card-title">Available</h5>
+          <p class="display-6 fw-bold text-success">
+            <%= stats.available %>
+          </p>
+        </div>
+      </div>
+    </div>
+    <div class="col-12 col-sm-6 col-md-4">
+      <div class="card text-center shadow-sm h-100">
+        <div class="card-body">
+          <h5 class="card-title">Pending</h5>
+          <p class="display-6 fw-bold text-warning">
+            <%= stats.pending %>
+          </p>
+        </div>
+      </div>
+    </div>
+    <div class="col-12 col-sm-6 col-md-4">
+      <div class="card text-center shadow-sm h-100">
+        <div class="card-body">
+          <h5 class="card-title">Adopted</h5>
+          <p class="display-6 fw-bold text-secondary">
+            <%= stats.adopted %>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Filters -->
+  <form method="GET" action="/admin/dashboard" class="row g-3 mb-5 filter-form">
+    <div class="col-md-3">
+      <label class="form-label">Status</label>
+      <select name="status" class="form-select">
+        <option value="All" <%=filters.status==='All' ? 'selected' : '' %>>All</option>
+        <option value="Available" <%=filters.status==='Available' ? 'selected' : '' %>>Available</option>
+        <option value="Pending" <%=filters.status==='Pending' ? 'selected' : '' %>>Pending</option>
+        <option value="Adopted" <%=filters.status==='Adopted' ? 'selected' : '' %>>Adopted</option>
+      </select>
+    </div>
+
+    <div class="col-md-3">
+      <label class="form-label">Type</label>
+      <select name="type" class="form-select">
+        <option value="">All</option>
+        <% types.forEach(function(t){ %>
+          <option value="<%= t %>" <%=filters.type===t ? 'selected' : '' %>><%= t %>
+          </option>
+          <% }) %>
+      </select>
+    </div>
+
+    <div class="col-md-3">
+      <label class="form-label">Breed</label>
+      <select name="breed" class="form-select">
+        <option value="">All</option>
+        <% breeds.forEach(function(b){ %>
+          <option value="<%= b %>" <%=filters.breed===b ? 'selected' : '' %>><%= b %>
+          </option>
+          <% }) %>
+      </select>
+    </div>
+
+    <div class="col-md-3 d-flex align-items-end">
+      <button type="submit" class="btn btn-primary w-100">
+        <i class="bi bi-funnel me-1"></i> Filter
+      </button>
+    </div>
+  </form>
+
+  <!-- Pets Grid -->
+  <div class="row g-4 pets-grid justify-content-center">
+    <% pets.forEach(function(pet){ %>
+      <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+        <div class="card pet-card h-100 shadow-sm">
+          <img src="<%= pet.images && pet.images.length ? pet.images[0] : '/images/placeholder.png' %>"
+            class="card-img-top" alt="<%= pet.name %>">
+          <div class="card-body d-flex flex-column">
+            <h5 class="card-title">
+              <%= pet.name %>
+            </h5>
+            <p class="small mb-2"><strong>
+                <%= pet.type %>
+              </strong> • <%= pet.breed %>
+            </p>
+
+            <!-- Status update dropdown -->
+            <form
+              action="/admin/pet/<%= pet._id %>/status?status=<%= filters.status %>&type=<%= filters.type %>&breed=<%= filters.breed %>"
+              method="POST" class="mb-2">
+              <select name="status" class="form-select form-select-sm" onchange="this.form.submit()">
+                <option value="Available" <%=pet.status==='Available' ? 'selected' : '' %>>Available</option>
+                <option value="Pending" <%=pet.status==='Pending' ? 'selected' : '' %>>Pending</option>
+                <option value="Adopted" <%=pet.status==='Adopted' ? 'selected' : '' %>>Adopted</option>
+              </select>
+            </form>
+
+            <div class="mt-auto d-flex gap-2">
+              <a href="/pets/<%= pet._id %>" class="btn btn-outline-primary btn-sm flex-fill">View</a>
+              <a href="/admin/pet/<%= pet._id %>/edit?status=<%= filters.status %>&type=<%= filters.type %>&breed=<%= filters.breed %>"
+                class="btn btn-outline-warning btn-sm flex-fill">Edit</a>
+
+              <form
+                action="/admin/pet/<%= pet._id %>?_method=DELETE&status=<%= filters.status %>&type=<%= filters.type %>&breed=<%= filters.breed %>"
+                method="POST" onsubmit="return confirm('Delete this pet?');" class="flex-fill">
+                <button class="btn btn-danger btn-sm w-100">Delete</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+      <% }) %>
+  </div>
+</div>

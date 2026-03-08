@@ -1,0 +1,77 @@
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+    <div class="card shadow-sm border-0 rounded-3">
+      <div class="card-body p-4">
+        <h3 class="mb-4 text-center">Add New Pet</h3>
+
+        <form action="/admin/add" method="POST" enctype="multipart/form-data">
+          <div class="row g-3">
+            <!-- Name -->
+            <div class="col-md-6">
+              <label class="form-label fw-semibold">Name</label>
+              <input type="text" name="name" class="form-control" placeholder="Enter pet name" required>
+            </div>
+
+            <!-- Type -->
+            <div class="col-md-6">
+              <label class="form-label fw-semibold">Type</label>
+              <input type="text" name="type" class="form-control" placeholder="Dog, Cat, etc.">
+            </div>
+
+            <!-- Breed -->
+            <div class="col-md-6">
+              <label class="form-label fw-semibold">Breed</label>
+              <input type="text" name="breed" class="form-control" placeholder="Breed name">
+            </div>
+
+            <!-- Age -->
+            <div class="col-md-6">
+              <label class="form-label fw-semibold">Age</label>
+              <input type="text" name="age" class="form-control" placeholder="e.g. 2 years">
+            </div>
+
+            <!-- Gender -->
+            <div class="col-md-6">
+              <label class="form-label fw-semibold">Gender</label>
+              <select name="gender" class="form-select">
+                <option value="">Select</option>
+                <option>Male</option>
+                <option>Female</option>
+              </select>
+            </div>
+
+            <!-- Location -->
+            <div class="col-md-6">
+              <label class="form-label fw-semibold">Location</label>
+              <input type="text" name="location" class="form-control" placeholder="City / Area">
+            </div>
+
+            <!-- Description -->
+            <div class="col-12">
+              <label class="form-label fw-semibold">Description</label>
+              <textarea name="description" class="form-control" rows="3" placeholder="Describe this pet"></textarea>
+            </div>
+
+            <!-- Medical -->
+            <div class="col-12">
+              <label class="form-label fw-semibold">Medical</label>
+              <input type="text" name="medical" class="form-control" placeholder="Vaccinated, dewormed, etc.">
+            </div>
+
+            <!-- Images -->
+            <div class="col-12">
+              <label class="form-label fw-semibold">Upload Images</label>
+              <input type="file" name="images" class="form-control" multiple>
+              <small class="text-muted">You can add multiple images</small>
+            </div>
+          </div>
+
+          <!-- Submit -->
+          <div class="d-grid mt-4">
+            <button class="btn btn-primary btn-lg">Add Pet</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

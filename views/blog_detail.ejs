@@ -1,0 +1,20 @@
+<div class="container my-5">
+  <div class="text-center mb-4">
+    <h2 class="fw-bold"><%= blog.title %></h2>
+    <p class="text-muted">By <%= blog.author %> | <%= blog.createdAt.toDateString() %></p>
+  </div>
+
+  <% if (blog.image) { %>
+    <div class="text-center mb-4">
+      <img src="<%= blog.image %>" class="img-fluid rounded" style="max-height: 400px; object-fit: cover;">
+    </div>
+  <% } %>
+
+  <div class="blog-content">
+    <p><%= blog.content %></p>
+  </div>
+
+  <div class="mt-4">
+    <a href="/blog" class="btn btn-secondary">← Back to Blog</a>
+  </div>
+</div>

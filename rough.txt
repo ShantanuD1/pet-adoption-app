@@ -1,0 +1,13 @@
+.hero {
+  background: url('/images/hero-pets.jpg') center/cover no-repeat;
+  color: #fff;
+  min-height: 100vh;        /* full viewport height */
+  display: flex;            /* center content */
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 0 2rem;
+  border-radius: 0;         /* remove rounding if full-screen */
+  margin-top: 0;
+}
